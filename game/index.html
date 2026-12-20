@@ -201,7 +201,13 @@ function update(dt){
         if (S.hull <= 0){
           S.mode = "over"; S.best = Math.max(S.best, S.score); sfx.over();
         }
-      } else S.score += 15;
+      } else {
+        // Near-miss bonus: threading past a hazard at close range pays extra.
+        const gap = Math.hypot(p.x - hz.x, p.y - hz.y);
+        const bonus = gap < hz.r * 1.45 ? 40 : 15;
+        S.score += bonus;
+        if (bonus > 15) say("Close shave! +" + bonus);
+      }
     }
   }
   S.hazards = S.hazards.filter(hz => hz.z > -0.08);

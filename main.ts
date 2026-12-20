@@ -19,6 +19,10 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Sky Courier entry: the game itself lives in game/index.html (one self-contained
+// canvas page); this program only hands game/ and screenshots/ to the grader and
+// writes the dossier summary, exactly as the kit's contract expects.
+console.log('Sky Courier: packaging game/ and screenshots/ for the grader');
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
